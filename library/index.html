@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main id="login-view" class="view">
+        <div class="login-card">
+            <h1>Library</h1>
+            <p class="subtitle">Enter your credentials</p>
+            <form novalidate id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="admin or user" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••">
+                </div>
+                <div class="form-group radio-group-auth">
+                    <label class="radio-label"><input type="radio" name="role" value="Admin" checked> Admin</label>
+                    <label class="radio-label"><input type="radio" name="role" value="User"> User</label>
+                </div>
+                <div class="form-actions login-actions">
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <main id="dashboard-view" class="view hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Library</h2>
+                <div class="user-info">Role: <span id="current-user-role" class="badge"></span></div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn admin-only" data-target="maintenance">Maintenance</button>
+                <button class="nav-btn" data-target="reports">Reports</button>
+                <button class="nav-btn" data-target="transactions">Transactions</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="btn-logout">Logout</button>
+            </div>
+        </aside>
+
+        <section class="content-area">
+            <div id="sec-maintenance" class="module hidden">
+                <header class="module-header">
+                    <h1>Maintenance</h1>
+                </header>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="membership">Membership</button>
+                    <button class="tab-btn" data-tab="books">Books</button>
+                    <button class="tab-btn" data-tab="users">User Management</button>
+                </div>
+
+                <div class="tab-content active" id="tab-membership">
+                    <div class="card">
+                        <h3>Add/Update Membership</h3>
+                        <form novalidate id="form-membership">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Member Name</label>
+                                    <input type="text" id="member-name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="member-email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="duration" value="6" checked> 6 Mo</label>
+                                    <label><input type="radio" name="duration" value="12"> 1 Yr</label>
+                                    <label><input type="radio" name="duration" value="24"> 2 Yr</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Membership</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Members List</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-books">
+                    <div class="card">
+                        <h3>Add/Update Book</h3>
+                        <form novalidate id="form-books">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Book Name</label>
+                                    <input type="text" id="book-name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Serial No.</label>
+                                    <input type="text" id="book-serial">
+                                </div>
+                                <div class="form-group">
+                                    <label>Author</label>
+                                    <input type="text" id="book-author">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Book</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-users">
+                    <div class="card">
+                        <h3>User Management</h3>
+                        <form novalidate id="form-users">
+                            <div class="form-group">
+                                <label>User Name</label>
+                                <input type="text" id="mng-user-name">
+                            </div>
+                            <button type="submit" class="btn-primary">Save User</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-reports" class="module hidden">
+                <header class="module-header">
+                    <h1>Reports</h1>
+                </header>
+                <div class="card">
+                    <h3>Book Search</h3>
+                    <form novalidate id="form-search">
+                        <div class="form-row">
+                            <div class="form-group"><label>Book Name</label><input type="text" id="search-name"></div>
+                            <div class="form-group"><label>Author</label><input type="text" id="search-author"></div>
+                            <div class="form-group"><label>Serial No</label><input type="text" id="search-serial"></div>
+                        </div>
+                        <div id="err-search" class="error-msg"></div>
+                        <button type="submit" class="btn-primary">Search Now</button>
+                    </form>
+                </div>
+
+                <div class="featured-books">
+                    <h3>Suggested for You</h3>
+                    <div class="book-grid">
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/13101962-L.jpg" alt="Book Cover">
+                            <p>The Guide</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/12711822-L.jpg" alt="Book Cover">
+                            <p>Train to Pakistan</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/12526549-L.jpg" alt="Book Cover">
+                            <p>Wings of Fire</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/12836261-L.jpg" alt="Book Cover">
+                            <p>The White Tiger</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/12711822-L.jpg" alt="Book Cover">
+                            <p>Immortals of Meluha</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/11100063-L.jpg" alt="Book Cover">
+                            <p>Palace of Illusions</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/12839217-L.jpg" alt="Book Cover">
+                            <p>The God of Small Things</p>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://covers.openlibrary.org/b/id/11100065-L.jpg" alt="Book Cover">
+                            <p>The Namesake</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hidden" id="results-card">
+                    <h3>Search Results</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Serial</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-results"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="sec-transactions" class="module hidden">
+                <header class="module-header">
+                    <h1>Transactions</h1>
+                </header>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="issue">1. Issue</button>
+                    <button class="tab-btn" data-tab="return">2. Return</button>
+                    <button class="tab-btn" data-tab="fine">3. Fine</button>
+                </div>
+
+                <div class="tab-content active" id="tab-issue">
+                    <div class="card">
+                        <h3>Issue Book</h3>
+                        <form novalidate id="form-issue">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Select Book</label>
+                                    <select id="issue-book-sel"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Author</label>
+                                    <input type="text" id="issue-author" class="readonly-input" readonly>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Issue Date</label><input type="date" id="issue-date">
+                                </div>
+                                <div class="form-group"><label>Return Date</label><input type="date" id="return-date">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Confirm Issue</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-return">
+                    <div class="card">
+                        <h3>Return Book</h3>
+                        <form novalidate id="form-return">
+                            <div class="form-group">
+                                <label>Book Selection</label>
+                                <select id="return-book-sel"></select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Serial No.</label><input type="text" id="return-serial"
+                                        readonly class="readonly-input"></div>
+                                <div class="form-group"><label>Author</label><input type="text" id="return-author"
+                                        readonly class="readonly-input"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Issue Date</label><input type="date" id="ret-issue-date"
+                                        readonly class="readonly-input"></div>
+                                <div class="form-group"><label>Actual Return</label><input type="date"
+                                        id="actual-return-date"></div>
+                            </div>
+                            <button type="submit" class="btn-primary">Process Return</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-fine">
+                    <div class="card">
+                        <h3>Fine Payment</h3>
+                        <form novalidate id="form-fine">
+                            <div id="fine-no-selection">Please process a return first.</div>
+                            <div id="fine-content-area" class="hidden">
+                                <div class="form-row">
+                                    <div class="form-group"><label>Book Name</label><input type="text"
+                                            id="fine-book-name" readonly class="readonly-input"></div>
+                                    <div class="form-group"><label>Fine Amount ($)</label><input type="number"
+                                            id="fine-amount" readonly class="readonly-input"></div>
+                                </div>
+                                <div id="fine-paid-group" class="form-group hidden">
+                                    <label><input type="checkbox" id="fine-paid"> I confirm fine is paid</label>
+                                </div>
+                                <button type="submit" class="btn-primary" style="background: #ef4444;">Finalize
+                                    Return</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
